@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.onrender.sai_kiran_digital_world.twa",
+    "sha256_cert_fingerprints": ["0E:05:1F:EF:37:F2:D8:77:38:AF:06:27:A6:24:F2:26:16:77:78:C2:26:D5:9E:F8:A3:A9:62:CF:5F:6B:A0:99"]
+  }
+}]
