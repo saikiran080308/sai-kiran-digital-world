@@ -42,7 +42,7 @@ export default function SKDWExperience() {
   if (showPortfolio) {
     return (
       <div>
-        <div className="sticky top-0 z-[110] flex items-center justify-between border-b border-black/10 bg-white px-5 py-3">
+        <div className="sticky top-0 z-[110] box-border flex h-[49px] min-h-[49px] items-center justify-between border-b border-black/10 bg-white px-5">
           <span className="font-semibold text-[#171717]">Original SKDW Portfolio</span>
           <button onClick={() => { setShowPortfolio(false); window.scrollTo(0, 0); }} className="rounded-full bg-[#171717] px-4 py-2 text-sm font-semibold text-white">Back to Digital World</button>
         </div>
