@@ -756,7 +756,7 @@ function App() {
 
       {/* ================= NAVBAR ================= */}
 
-      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl">
+      <nav className="fixed left-0 right-0 top-[49px] z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
 
           <a
