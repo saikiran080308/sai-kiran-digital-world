@@ -730,54 +730,46 @@ if __name__ == "__main__":
    ========================================================= */
 
 function CustomCursor() {
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
+  const particleRefs = useRef([]);
 
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     if (!finePointer.matches) return;
 
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    if (!dot || !ring) return;
-
+    const particles = particleRefs.current;
+    const positions = Array.from({ length: particles.length }, () => ({ x: -100, y: -100 }));
     const move = (event) => {
-      const x = event.clientX;
-      const y = event.clientY;
-      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      ring.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      dot.classList.add("is-visible");
-      ring.classList.add("is-visible");
-      const interactive = event.target.closest("a, button, input, textarea, select, [role='button'], label");
-      ring.classList.toggle("is-hovering", Boolean(interactive));
-      dot.classList.toggle("is-hovering", Boolean(interactive));
+      positions.unshift({ x: event.clientX, y: event.clientY });
+      positions.length = particles.length;
+      particles.forEach((particle, index) => {
+        if (!particle) return;
+        const point = positions[index];
+        particle.style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
+        particle.classList.add("is-visible");
+        const interactive = event.target.closest("a, button, input, textarea, select, [role='button'], label");
+        particle.classList.toggle("is-hovering", Boolean(interactive));
+      });
     };
 
-    const hide = () => {
-      dot.classList.remove("is-visible");
-      ring.classList.remove("is-visible");
-    };
-
-    const show = () => {
-      dot.classList.add("is-visible");
-      ring.classList.add("is-visible");
-    };
-
+    const hide = () => particles.forEach((particle) => particle?.classList.remove("is-visible"));
     window.addEventListener("pointermove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", hide);
-    document.documentElement.addEventListener("pointerenter", show);
-
     return () => {
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", hide);
-      document.documentElement.removeEventListener("pointerenter", show);
     };
   }, []);
 
   return (
     <>
-      <div ref={ringRef} className="skdw-cursor-ring" aria-hidden="true" />
-      <div ref={dotRef} className="skdw-cursor-dot" aria-hidden="true" />
+      {Array.from({ length: 10 }, (_, index) => (
+        <span
+          key={index}
+          ref={(element) => { particleRefs.current[index] = element; }}
+          className={`skdw-cursor-particle skdw-cursor-particle-${index + 1}`}
+          aria-hidden="true"
+        />
+      ))}
     </>
   );
 }
