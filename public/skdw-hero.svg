@@ -1,60 +1,46 @@
-from pathlib import Path
-
-svg = r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none">
 <defs>
  <linearGradient id="screen" x1="300" y1="150" x2="650" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#303030"/><stop offset="1" stop-color="#101010"/></linearGradient>
  <linearGradient id="metal" x1="180" y1="500" x2="730" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#777"/><stop offset=".45" stop-color="#222"/><stop offset="1" stop-color="#999"/></linearGradient>
  <linearGradient id="orange" x1="300" y1="0" x2="800" y2="650" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB15C"/><stop offset=".55" stop-color="#FF8A24"/><stop offset="1" stop-color="#D95708"/></linearGradient>
  <radialGradient id="glow"><stop stop-color="#FF8A24" stop-opacity=".34"/><stop offset="1" stop-color="#FF8A24" stop-opacity="0"/></radialGradient>
  <filter id="shadow" x="0" y="0" width="900" height="700" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="20"/></filter>
- </defs>
- <ellipse cx="500" cy="560" rx="340" ry="100" fill="url(#glow)" filter="url(#shadow)"/>
- <path d="M280 270C330 90 620 55 760 180" stroke="url(#orange)" stroke-width="4" stroke-linecap="round" opacity=".85"/>
- <path d="M190 420C100 360 155 260 240 240" stroke="#FF8A24" stroke-opacity=".5" stroke-width="2"/>
- <g transform="translate(90 135) rotate(-5 110 75)">
-  <rect width="230" height="150" rx="18" fill="#242424" stroke="#FF8A24" stroke-opacity=".65"/>
-  <rect x="18" y="18" width="42" height="28" rx="8" fill="#FF8A24" fill-opacity=".18"/>
-  <path d="m34 25-9 7 9 7m11-14 9 7-9 7" stroke="#FF9A3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="18" y="65" width="125" height="6" rx="3" fill="#FF8A24" fill-opacity=".8"/>
-  <rect x="18" y="82" width="178" height="5" rx="2.5" fill="#777"/>
-  <rect x="18" y="98" width="145" height="5" rx="2.5" fill="#555"/>
-  <rect x="18" y="114" width="165" height="5" rx="2.5" fill="#666"/>
- </g>
- <g transform="translate(630 115) rotate(4 105 65)">
-  <rect width="210" height="145" rx="18" fill="#252525" stroke="#555"/>
-  <text x="20" y="30" fill="#DDD" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.5">GROWTH</text>
-  <path d="M25 112V82h20v30m14 0V65h20v47m14 0V48h20v64m14 0V34h20v78" fill="#FF8A24" opacity=".92"/>
-  <path d="M18 118H185" stroke="#666"/>
- </g>
- <g>
-  <rect x="250" y="220" width="420" height="290" rx="24" fill="#080808" stroke="#858585" stroke-width="5"/>
-  <rect x="264" y="234" width="392" height="262" rx="15" fill="url(#screen)"/>
-  <circle cx="460" cy="226" r="3" fill="#FF8A24"/>
-  <rect x="290" y="262" width="340" height="205" rx="12" fill="#171717" stroke="#444"/>
-  <path d="M290 295H630" stroke="#444"/>
-  <circle cx="310" cy="279" r="4" fill="#FF8A24"/><circle cx="326" cy="279" r="4" fill="#777"/><circle cx="342" cy="279" r="4" fill="#777"/>
-  <path d="m390 355-22 22 22 22m140-44 22 22-22 22m-44-58-20 72" stroke="#FF8A24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="460" y="440" text-anchor="middle" fill="#F5F5F5" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">SAI KIRAN DIGITAL WORLD</text>
- </g>
- <path d="M220 515H700l92 54c9 6 5 18-8 20H150c-14 0-18-12-7-19l77-55Z" fill="url(#metal)" stroke="#AAA" stroke-width="2"/>
- <path d="M380 519h160l-15 17H395l-15-17Z" fill="#171717" stroke="#888"/>
- <path d="M165 579H770" stroke="#FF8A24" stroke-width="3" stroke-linecap="round" opacity=".85"/>
- <g transform="translate(680 330)">
-  <rect width="190" height="130" rx="18" fill="#252525" stroke="#FF8A24" stroke-opacity=".7"/>
-  <circle cx="30" cy="32" r="13" fill="#FF8A24"/>
-  <path d="m24 32 5 5 9-11" stroke="#171717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="53" y="37" fill="#FFF" font-family="Arial,sans-serif" font-size="15" font-weight="700">Digital solutions</text>
-  <rect x="22" y="65" width="145" height="7" rx="3.5" fill="#777"/>
-  <rect x="22" y="83" width="112" height="7" rx="3.5" fill="#555"/>
-  <rect x="22" y="101" width="130" height="7" rx="3.5" fill="#FF8A24" fill-opacity=".8"/>
- </g>
- <g transform="translate(150 430)">
-  <path d="M45 90C-5 40 5 5 25 0c25 12 30 45 20 90Zm10-3C45 35 80 8 105 20c4 30-18 55-50 67Zm-8 2C15 60-10 72 0 95c20 12 38 8 47-6Z" fill="#527A45"/>
-  <path d="M46 88 28 15m27 70 42-54M45 88 8 91" stroke="#8FAE67" stroke-width="3"/>
-  <path d="M18 95h66l-8 70H26l-8-70Z" fill="#D7D7D7"/><path d="M18 95h66" stroke="#FFF" stroke-width="4"/>
- </g>
-</svg>'''
-
-path = Path("/mnt/data/skdw-laptop-hero.svg")
-path.write_text(svg, encoding="utf-8")
-print(f"Created: {path}")
+</defs>
+<ellipse cx="500" cy="560" rx="340" ry="100" fill="url(#glow)" filter="url(#shadow)"/>
+<path d="M280 270C330 90 620 55 760 180" stroke="url(#orange)" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+<path d="M190 420C100 360 155 260 240 240" stroke="#FF8A24" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(90 135) rotate(-5 110 75)">
+<rect width="230" height="150" rx="18" fill="#242424" stroke="#FF8A24" stroke-opacity=".65"/>
+<rect x="18" y="18" width="42" height="28" rx="8" fill="#FF8A24" fill-opacity=".18"/>
+<path d="m34 25-9 7 9 7m11-14 9 7-9 7" stroke="#FF9A3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18" y="65" width="125" height="6" rx="3" fill="#FF8A24" fill-opacity=".8"/><rect x="18" y="82" width="178" height="5" rx="2.5" fill="#777"/><rect x="18" y="98" width="145" height="5" rx="2.5" fill="#555"/><rect x="18" y="114" width="165" height="5" rx="2.5" fill="#666"/>
+</g>
+<g transform="translate(630 115) rotate(4 105 65)">
+<rect width="210" height="145" rx="18" fill="#252525" stroke="#555"/>
+<text x="20" y="30" fill="#DDD" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.5">GROWTH</text>
+<path d="M25 112V82h20v30m14 0V65h20v47m14 0V48h20v64m14 0V34h20v78" fill="#FF8A24" opacity=".92"/><path d="M18 118H185" stroke="#666"/>
+</g>
+<g>
+<rect x="250" y="220" width="420" height="290" rx="24" fill="#080808" stroke="#858585" stroke-width="5"/>
+<rect x="264" y="234" width="392" height="262" rx="15" fill="url(#screen)"/>
+<circle cx="460" cy="226" r="3" fill="#FF8A24"/>
+<rect x="290" y="262" width="340" height="205" rx="12" fill="#171717" stroke="#444"/>
+<path d="M290 295H630" stroke="#444"/>
+<circle cx="310" cy="279" r="4" fill="#FF8A24"/><circle cx="326" cy="279" r="4" fill="#777"/><circle cx="342" cy="279" r="4" fill="#777"/>
+<path d="m390 355-22 22 22 22m140-44 22 22-22 22m-44-58-20 72" stroke="#FF8A24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460" y="440" text-anchor="middle" fill="#F5F5F5" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">SAI KIRAN DIGITAL WORLD</text>
+</g>
+<path d="M220 515H700l92 54c9 6 5 18-8 20H150c-14 0-18-12-7-19l77-55Z" fill="url(#metal)" stroke="#AAA" stroke-width="2"/>
+<path d="M380 519h160l-15 17H395l-15-17Z" fill="#171717" stroke="#888"/><path d="M165 579H770" stroke="#FF8A24" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+<g transform="translate(680 330)">
+<rect width="190" height="130" rx="18" fill="#252525" stroke="#FF8A24" stroke-opacity=".7"/>
+<circle cx="30" cy="32" r="13" fill="#FF8A24"/><path d="m24 32 5 5 9-11" stroke="#171717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="53" y="37" fill="#FFF" font-family="Arial,sans-serif" font-size="15" font-weight="700">Digital solutions</text>
+<rect x="22" y="65" width="145" height="7" rx="3.5" fill="#777"/><rect x="22" y="83" width="112" height="7" rx="3.5" fill="#555"/><rect x="22" y="101" width="130" height="7" rx="3.5" fill="#FF8A24" fill-opacity=".8"/>
+</g>
+<g transform="translate(150 430)">
+<path d="M45 90C-5 40 5 5 25 0c25 12 30 45 20 90Zm10-3C45 35 80 8 105 20c4 30-18 55-50 67Zm-8 2C15 60-10 72 0 95c20 12 38 8 47-6Z" fill="#527A45"/>
+<path d="M46 88 28 15m27 70 42-54M45 88 8 91" stroke="#8FAE67" stroke-width="3"/>
+<path d="M18 95h66l-8 70H26l-8-70Z" fill="#D7D7D7"/><path d="M18 95h66" stroke="#FFF" stroke-width="4"/>
+</g>
+</svg>
