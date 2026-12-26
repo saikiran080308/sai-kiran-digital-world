@@ -846,6 +846,12 @@ function App() {
           }}
         />
 
+        <img
+          src="/skdw-hero.svg"
+          alt="A modern digital workspace with a laptop, code and analytics panels in black and orange"
+          className="pointer-events-none absolute right-[2%] top-1/2 z-0 hidden w-[48%] max-w-[700px] -translate-y-1/2 object-contain lg:block"
+        />
+
         <section className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 pt-32">
 
           <div className="max-w-5xl">
