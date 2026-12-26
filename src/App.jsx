@@ -1466,7 +1466,7 @@ function ProjectCard({
 
   return (
     <motion.div whileHover={{ y: -7 }}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#151515] p-5 transition duration-300 hover:border-orange-400/40 hover:shadow-[0_20px_70px_rgba(255,138,36,0.08)] sm:p-7">
+      className="skdw-project-card group relative overflow-hidden rounded-3xl border border-white/10 bg-[#151515] p-5 transition duration-300 hover:border-orange-400/40 hover:shadow-[0_20px_70px_rgba(255,138,36,0.08)] sm:p-7">
       <div className="absolute right-6 top-5 text-5xl font-bold text-white/[0.04]">{number}</div>
 
       <div className="relative mb-7 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] p-4 sm:p-5">
