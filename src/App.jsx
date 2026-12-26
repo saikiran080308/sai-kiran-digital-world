@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -730,84 +729,6 @@ if __name__ == "__main__":
    MAIN APP
    ========================================================= */
 
-function CustomCursor() {
-  const particleRefs = useRef([]);
-
-  useEffect(() => {
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    if (!finePointer.matches) return;
-
-    const particles = particleRefs.current;
-    const target = { x: -100, y: -100 };
-    const positions = Array.from({ length: particles.length }, () => ({ x: -100, y: -100 }));
-    let frameId;
-    let active = false;
-
-    const animate = () => {
-      positions.forEach((position, index) => {
-        const particle = particles[index];
-        if (!particle) return;
-
-        // Keep the leading particle locked to the real pointer.
-        // Each following particle eases toward the particle ahead of it,
-        // creating a smooth trail without making the cursor feel offset.
-        const follow = index === 0 ? target : positions[index - 1];
-        if (index === 0) {
-          position.x = target.x;
-          position.y = target.y;
-        } else {
-          const ease = Math.max(0.16, 0.34 - index * 0.018);
-          position.x += (follow.x - position.x) * ease;
-          position.y += (follow.y - position.y) * ease;
-        }
-        particle.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
-      });
-      frameId = window.requestAnimationFrame(animate);
-    };
-
-    const move = (event) => {
-      target.x = event.clientX;
-      target.y = event.clientY;
-      if (!active) {
-        active = true;
-        positions.forEach((position) => { position.x = target.x; position.y = target.y; });
-        particles.forEach((particle) => particle?.classList.add("is-visible"));
-        frameId = window.requestAnimationFrame(animate);
-      }
-      const interactive = event.target.closest("a, button, input, textarea, select, [role='button'], label");
-      particles.forEach((particle) => particle?.classList.toggle("is-hovering", Boolean(interactive)));
-    };
-
-    const hide = () => {
-      particles.forEach((particle) => particle?.classList.remove("is-visible"));
-      active = false;
-      window.cancelAnimationFrame(frameId);
-    };
-
-    window.addEventListener("pointermove", move, { passive: true });
-    document.documentElement.addEventListener("pointerleave", hide);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", hide);
-      window.cancelAnimationFrame(frameId);
-    };
-  }, []);
-
-  return createPortal(
-    <>
-      {Array.from({ length: 10 }, (_, index) => (
-        <span
-          key={index}
-          ref={(element) => { particleRefs.current[index] = element; }}
-          className={`skdw-cursor-particle skdw-cursor-particle-${index + 1}`}
-          aria-hidden="true"
-        />
-      ))}
-    </>,
-    document.body
-  );
-}
-
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showHTMLCode, setShowHTMLCode] = useState(false);
@@ -838,7 +759,6 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#080808] text-white">
-      <CustomCursor />
 
       {/* ================= NAVBAR ================= */}
 
