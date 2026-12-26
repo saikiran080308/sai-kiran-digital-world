@@ -1199,94 +1199,45 @@ function App() {
 
       {/* ================= PROJECTS ================= */}
 
-      <section
-        id="projects"
-        className="relative border-t border-white/10"
-      >
-
+      <section id="projects" className="relative border-t border-white/10">
         <div className="mx-auto max-w-6xl px-6 py-32">
-
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-cyan-400">
-            My Projects
-          </p>
-
-          <h2 className="text-4xl font-bold sm:text-5xl md:text-6xl">
-
-            Things I've
-
-            <span className="text-gray-500">
-              {" "}built.
+          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-orange-400">Selected concepts</p>
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <h2 className="text-4xl font-bold sm:text-5xl md:text-6xl">
+                Ideas shaped into<span className="text-gray-500"> digital products.</span>
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-gray-400">
+                A collection of concept projects exploring useful interfaces, thoughtful user journeys and modern frontend development.
+              </p>
+            </div>
+            <span className="w-fit rounded-full border border-orange-400/25 bg-orange-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-orange-300">
+              04 concept projects
             </span>
-
-          </h2>
-
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
-
-            {/* PROJECT 1 - HTML Birthday Wishes */}
-
-            <ProjectCard
-              number="01"
-              title="Birthday Wishes"
-              description="A beautiful interactive birthday wishes website created using HTML, CSS and JavaScript with confetti and animations."
-              tags={[
-                "HTML",
-                "CSS",
-                "JavaScript",
-              ]}
-              link="https://magnetic-silver-jhsbx3lg.edgeone.dev/"
-              onViewCode={() => setShowHTMLCode(true)}
-            />
-
-            {/* PROJECT 2 - C Student Management */}
-
-            <ProjectCard
-              number="02"
-              title="Student Management System"
-              description="A C programming project for managing student records with add, search, update, delete and file storage functionality."
-              tags={[
-                "C",
-                "Programming",
-                "CLI",
-              ]}
-              onViewCode={() => setShowCCode(true)}
-            />
-
-            {/* PROJECT 3 - Python Expense Tracker */}
-
-            <ProjectCard
-              number="03"
-              title="Personal Expense Tracker"
-              description="A Python expense tracker for adding, viewing, searching, summarizing and deleting income and expense transactions."
-              tags={[
-                "Python",
-                "JSON",
-                "CLI",
-              ]}
-              onViewCode={() => setShowExpenseCode(true)}
-            />
-
-            {/* PROJECT 4 - Sinusitis Risk Predictor */}
-
-<ProjectCard
-  number="04"
-  title="Sinusitis Risk Predictor"
-  description="An interactive educational machine-learning web application demonstrating an offline decision-tree model through a browser-based prediction interface."
-  tags={[
-    "React",
-    "JavaScript",
-    "Machine Learning",
-    "Decision Tree",
-  ]}
-  link="https://xerothermic-magenta-m8tw1ciokx.edgeone.app/"
-/>
-
           </div>
 
-        </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            <ProjectCard number="01" category="E-commerce experience" visual="commerce" title="Orbit Commerce"
+              description="A modern storefront concept focused on product discovery, clean product details and a frictionless shopping journey."
+              tags={["React", "JavaScript", "Responsive UI", "CSS"]} />
+            <ProjectCard number="02" category="Analytics dashboard" visual="analytics" title="PulseBoard"
+              description="A dashboard concept that brings key performance indicators, activity trends and useful business insights into one clear workspace."
+              tags={["React", "Dashboard UI", "Data Visualisation"]} />
+            <ProjectCard number="03" category="Education platform" visual="campus" title="CampusConnect"
+              description="A student portal concept for keeping courses, schedules, announcements and learning progress organised in one place."
+              tags={["React", "JavaScript", "Education", "UX Design"]} />
+            <ProjectCard number="04" category="Productivity application" visual="tasks" title="TaskFlow"
+              description="A productivity app concept with project boards, task priorities and progress summaries designed to make everyday work easier to manage."
+              tags={["React", "Local UI State", "Product Design"]} />
+          </div>
 
+          <p className="mt-8 text-xs leading-6 text-gray-500">
+            These are portfolio concept directions, not claims of completed client work or live products.
+          </p>
+        </div>
       </section>
 
-      {/* ================= CONTACT ================= */}
+      /* ================= CONTACT ================= */}
 
       <section
         id="contact"
@@ -1504,126 +1455,77 @@ function ServiceCard({
    ========================================================= */
 
 function ProjectCard({
-  number,
-  title,
-  description,
-  tags,
-  link,
-  onViewCode,
+  number, category, visual, title, description, tags, link, onViewCode,
 }) {
+  const previewRows = {
+    commerce: ["Discover products", "New arrivals", "Featured collection"],
+    analytics: ["Weekly performance", "Revenue overview", "Traffic sources"],
+    campus: ["My courses", "Today's schedule", "Learning progress"],
+    tasks: ["Project workspace", "In progress", "Completed tasks"],
+  }[visual] || ["Project overview", "Recent activity", "Quick actions"];
+
   return (
-    <motion.div
-      whileHover={{ y: -8 }}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition hover:border-cyan-400/30"
-    >
+    <motion.div whileHover={{ y: -7 }}
+      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#151515] p-5 transition duration-300 hover:border-orange-400/40 hover:shadow-[0_20px_70px_rgba(255,138,36,0.08)] sm:p-7">
+      <div className="absolute right-6 top-5 text-5xl font-bold text-white/[0.04]">{number}</div>
 
-      {/* Number */}
-
-      <div className="absolute right-6 top-6 text-5xl font-bold text-white/5">
-        {number}
-      </div>
-
-      <div className="relative">
-
-        {/* Browser Preview */}
-
-        <div className="mb-8 h-48 overflow-hidden rounded-2xl border border-white/10 bg-[#0d1117]">
-
-          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-
-            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-
-            <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-
+      <div className="relative mb-7 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] p-4 sm:p-5">
+        <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-green-400/80" />
           </div>
+          <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-gray-600">SKDW / CONCEPT</span>
+        </div>
 
-          <div className="flex h-[calc(100%-45px)] items-center justify-center">
-
-            <div className="text-center">
-
-              <Code2
-                size={42}
-                strokeWidth={1.5}
-                className="mx-auto text-cyan-400"
-              />
-
-              <p className="mt-3 text-sm font-medium text-gray-400">
-                {title}
-              </p>
-
-              <p className="mt-1 text-xs text-gray-600">
-                {tags.join(" • ")}
-              </p>
-
+        <div className="grid min-h-[142px] grid-cols-[1fr_0.78fr] gap-3">
+          <div className="flex flex-col justify-between">
+            <div>
+              <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-orange-400">{category}</p>
+              <p className="mt-2 max-w-[190px] text-lg font-semibold leading-tight text-white sm:text-xl">{title}</p>
             </div>
-
+            <div className="flex flex-wrap gap-1.5">
+              {tags.slice(0, 2).map((tag) => (
+                <span key={tag} className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 text-[9px] text-gray-400">{tag}</span>
+              ))}
+            </div>
           </div>
-
+          <div className="flex flex-col justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+            {previewRows.map((row, index) => (
+              <div key={row} className="flex items-center gap-2">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-orange-400/15 text-[9px] font-bold text-orange-300">{index + 1}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[9px] text-gray-400">{row}</p>
+                  <div className="mt-1 h-1 rounded-full bg-white/10">
+                    <div className="h-1 rounded-full bg-orange-400/80" style={{ width: `${82 - index * 17}%` }} />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-
-        {/* Project Title */}
-
-        <h3 className="text-2xl font-semibold">
-          {title}
-        </h3>
-
-        {/* Description */}
-
-        <p className="mt-4 leading-7 text-gray-400">
-          {description}
-        </p>
-
-        {/* Tags */}
-
-        <div className="mt-6 flex flex-wrap gap-2">
-
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300"
-            >
-              {tag}
-            </span>
-          ))}
-
-        </div>
-
-        {/* Buttons */}
-
-        <div className="mt-7 flex flex-wrap gap-3">
-
-          {link && (
-            <a
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-cyan-400"
-            >
-              View Live Project
-
-              <ExternalLink size={16} />
-
-            </a>
-          )}
-
-          {onViewCode && (
-            <button
-              onClick={onViewCode}
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-5 py-2.5 text-sm font-semibold text-cyan-300 transition hover:border-cyan-400/40 hover:bg-cyan-400/10"
-            >
-              <Code2 size={16} />
-
-              View Code
-
-            </button>
-          )}
-
-        </div>
-
       </div>
 
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-orange-300">{category}</p>
+        <span className="rounded-full border border-orange-400/20 bg-orange-400/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-orange-300">Concept</span>
+      </div>
+      <h3 className="mt-3 text-2xl font-semibold text-white">{title}</h3>
+      <p className="mt-3 min-h-[76px] leading-7 text-gray-400">{description}</p>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <span key={tag} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] text-gray-300">{tag}</span>
+        ))}
+      </div>
+
+      {(link || onViewCode) && (
+        <div className="mt-7 flex flex-wrap gap-3">
+          {link && <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-orange-400 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-orange-300">View Live Project <ExternalLink size={16} /></a>}
+          {onViewCode && <button onClick={onViewCode} className="inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-orange-400/5 px-5 py-2.5 text-sm font-semibold text-orange-300 transition hover:bg-orange-400/10"><Code2 size={16} />View Code</button>}
+        </div>
+      )}
     </motion.div>
   );
 }
