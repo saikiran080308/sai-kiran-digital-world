@@ -1237,7 +1237,7 @@ function App() {
         </div>
       </section>
 
-      /* ================= CONTACT ================= */}
+      {/* ================= CONTACT ================= */}
 
       <section
         id="contact"
