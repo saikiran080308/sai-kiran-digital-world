@@ -746,9 +746,19 @@ function CustomCursor() {
       positions.forEach((position, index) => {
         const particle = particles[index];
         if (!particle) return;
-        const ease = Math.max(0.16, 0.38 - index * 0.022);
-        position.x += (target.x - position.x) * ease;
-        position.y += (target.y - position.y) * ease;
+
+        // Keep the leading particle locked to the real pointer.
+        // Each following particle eases toward the particle ahead of it,
+        // creating a smooth trail without making the cursor feel offset.
+        const follow = index === 0 ? target : positions[index - 1];
+        if (index === 0) {
+          position.x = target.x;
+          position.y = target.y;
+        } else {
+          const ease = Math.max(0.16, 0.34 - index * 0.018);
+          position.x += (follow.x - position.x) * ease;
+          position.y += (follow.y - position.y) * ease;
+        }
         particle.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
       });
       frameId = window.requestAnimationFrame(animate);
