@@ -739,6 +739,7 @@ function App() {
     "Home",
     "About",
     "Services",
+    "Why Me",
     "Skills",
     "Projects",
     "Process",
@@ -1123,6 +1124,52 @@ function App() {
 
         </div>
 
+      </section>
+
+      {/* ================= WHY CHOOSE ME ================= */}
+
+      <section id="why-me" className="skdw-why-section relative overflow-hidden border-t border-white/10">
+        <div className="skdw-why-glow skdw-why-glow-one" aria-hidden="true" />
+        <div className="skdw-why-glow skdw-why-glow-two" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:py-32">
+          <div className="mb-14 max-w-3xl">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.32em] text-orange-400">Why work with me</p>
+            <h2 className="text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
+              Thoughtful work.
+              <span className="block text-orange-400">Built around your goals.</span>
+            </h2>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-gray-400">
+              I bring design, development and a learning mindset together to create digital experiences that are clear, useful and made to work across devices.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="skdw-why-card">
+              <span className="skdw-why-icon"><Gem size={23} /></span>
+              <span className="skdw-why-number">01 / DESIGN</span>
+              <h3>Details matter</h3>
+              <p>Clean layouts, considered spacing and purposeful interactions make every screen feel intentional.</p>
+            </div>
+            <div className="skdw-why-card">
+              <span className="skdw-why-icon"><Code2 size={23} /></span>
+              <span className="skdw-why-number">02 / DEVELOPMENT</span>
+              <h3>Built to work</h3>
+              <p>Responsive interfaces and maintainable code keep the experience useful on different devices.</p>
+            </div>
+            <div className="skdw-why-card">
+              <span className="skdw-why-icon"><Headset size={23} /></span>
+              <span className="skdw-why-number">03 / COLLABORATION</span>
+              <h3>Clear communication</h3>
+              <p>Understanding the goal first helps shape the right features and a smoother project journey.</p>
+            </div>
+            <div className="skdw-why-card">
+              <span className="skdw-why-icon"><Zap size={23} /></span>
+              <span className="skdw-why-number">04 / MINDSET</span>
+              <h3>Always improving</h3>
+              <p>Each project is a chance to learn, refine the details and make the next result even better.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ================= SKILLS ================= */}
