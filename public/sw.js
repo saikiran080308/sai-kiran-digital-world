@@ -1,6 +1,6 @@
 const PREFIX = 'skdw-';
-const CACHE = PREFIX + 'v1'; // bump to v2, v3... when you change precached files
-const PRECACHE = ['./offline.html', './icons/icon-192.png'];
+const CACHE = PREFIX + 'v2'; // bump to v2, v3... when you change precached files
+const PRECACHE = ['./offline.html', './icons/sk-192.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

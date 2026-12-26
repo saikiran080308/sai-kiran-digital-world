@@ -768,6 +768,7 @@ function App() {
             onClick={() => setMenuOpen(false)}
             className="text-xl font-bold tracking-tight"
           >
+            <img src="/icons/sk-logo-96.png" alt="" width="40" height="40" className="mr-2 inline-block h-10 w-10 align-middle" />
             Sai Kiran Digital World
             <span className="text-cyan-400">.</span>
           </a>

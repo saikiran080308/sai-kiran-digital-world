@@ -1591,3 +1591,7 @@ footer {
 @media (max-width: 640px) {
   #contact .skdw-contact-orbit { right: -10rem; top: 9rem; }
 }
+
+/* New SK logo replaces the old text badge */
+body nav a:first-child::before { content: none !important; }
+@media (max-width: 480px) { body nav > div:first-child > a:first-child { font-size: 15px !important; white-space: nowrap; } }
