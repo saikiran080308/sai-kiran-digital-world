@@ -972,107 +972,91 @@ function App() {
 
       <section
         id="about"
-        className="relative border-t border-white/10"
+        className="relative overflow-hidden border-t border-white/10 bg-[#0b0b0b]"
       >
+        <div className="pointer-events-none absolute -left-40 top-24 h-96 w-96 rounded-full bg-[#ff8a24]/[0.07] blur-[120px]" />
+        <div className="pointer-events-none absolute right-0 top-1/3 h-80 w-80 rounded-full bg-white/[0.025] blur-[110px]" />
 
-        <div className="mx-auto max-w-6xl px-6 py-32">
-
-          <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-
-            <div>
-
-              <p className="mb-4 text-sm uppercase tracking-[0.3em] text-cyan-400">
-                About Me
-              </p>
-
-              <h2 className="text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
-
-                Turning ideas into
-
-                <span className="text-gray-500">
-                  {" "}digital experiences.
-                </span>
-
-              </h2>
-
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-400">
-                I'm a developer who enjoys combining technology and design
-                to create websites and applications that feel modern,
-                useful and memorable.
-              </p>
-
-              <p className="mt-5 max-w-2xl leading-7 text-gray-500">
-                My focus is on writing clean code, learning new technologies
-                and turning ideas into polished digital products.
-              </p>
-
-            </div>
-
-            <div className="relative mx-auto h-72 w-72">
-  <div className="absolute inset-0 rounded-full bg-cyan-400/20 blur-3xl" />
-
-  <img
-    src="/sai kiran.png"
-    alt="Sai Kiran"
-    className="relative h-full w-full rounded-full border-2 border-cyan-400/40 object-cover shadow-[0_0_60px_rgba(34,211,238,0.18)]"
-  />
-</div>
-
-            <motion.div
-              whileHover={{ y: -8 }}
-              className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl"
-            >
-
-              <div className="mb-8 flex items-center gap-4">
-
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-xl font-bold text-cyan-400">
-                  S
-                </div>
-
-                <div>
-
-                  <h3 className="font-semibold">
-                    Sai Kiran Digital World
-                  </h3>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    Developer • Designer • Creator
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-
-                <StatCard
-                  number="08+"
-                  text="Technologies"
-                />
-
-                <StatCard
-                  number="04"
-                  text="Projects"
-                />
-
-                <StatCard
-                  number="∞"
-                  text="Ideas to build"
-                />
-
-                <StatCard
-                  number="24/7"
-                  text="Learning"
-                />
-
-              </div>
-
-            </motion.div>
-
+        <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:py-32">
+          <div className="mb-14 max-w-3xl">
+            <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-[#ff8a24]">
+              <span className="h-px w-8 bg-[#ff8a24]" />
+              About Me
+            </p>
+            <h2 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+              The person behind
+              <span className="block text-[#ff8a24]">the digital work.</span>
+            </h2>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
+              I'm Sai Kiran, a developer who enjoys bringing technology and design together.
+              I build modern websites and applications with a focus on clear experiences,
+              thoughtful details and useful functionality.
+            </p>
           </div>
 
-        </div>
+          <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <div className="relative mx-auto w-full max-w-md">
+              <div className="absolute -inset-5 rounded-[2rem] bg-[#ff8a24]/10 blur-2xl" />
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#171717] p-3 shadow-2xl shadow-black/50">
+                <div className="relative aspect-[4/4.4] overflow-hidden rounded-[1.25rem] bg-[#222]">
+                  <img
+                    src="/sai kiran.png"
+                    alt="Portrait of Sai Kiran"
+                    className="h-full w-full object-cover object-center"
+                    loading="lazy"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                  <div className="absolute bottom-5 left-5">
+                    <p className="text-2xl font-bold text-white">Sai Kiran<span className="text-[#ff8a24]">.</span></p>
+                    <p className="mt-1 text-sm text-white/70">Developer · Designer · Creator</p>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute -bottom-5 -right-3 rounded-2xl border border-[#ff8a24]/30 bg-[#171717] px-5 py-3 shadow-xl sm:-right-6">
+                <p className="text-xs uppercase tracking-[0.2em] text-white/45">My mindset</p>
+                <p className="mt-1 text-sm font-semibold text-white">Build. Learn. Improve.<span className="text-[#ff8a24]">↗</span></p>
+              </div>
+            </div>
 
+            <div>
+              <div className="max-w-2xl">
+                <h3 className="text-2xl font-semibold leading-snug text-white sm:text-3xl">
+                  Turning a good idea into a digital experience people enjoy using.
+                </h3>
+                <p className="mt-5 leading-8 text-white/55">
+                  I care about the full experience — from how a page looks and feels
+                  to how smoothly it works. My approach is to keep things simple,
+                  write clean and maintainable code, and keep learning as technology evolves.
+                </p>
+              </div>
+
+              <div className="mt-9 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition hover:border-[#ff8a24]/40">
+                  <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff8a24]/10 text-lg text-[#ff8a24]">✦</span>
+                  <h4 className="font-semibold text-white">Thoughtful design</h4>
+                  <p className="mt-2 text-sm leading-6 text-white/45">Clean layouts with attention to the little details.</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition hover:border-[#ff8a24]/40">
+                  <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff8a24]/10 text-lg text-[#ff8a24]">⌘</span>
+                  <h4 className="font-semibold text-white">Purposeful code</h4>
+                  <p className="mt-2 text-sm leading-6 text-white/45">Useful, responsive and maintainable experiences.</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition hover:border-[#ff8a24]/40">
+                  <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff8a24]/10 text-lg text-[#ff8a24]">↗</span>
+                  <h4 className="font-semibold text-white">Always learning</h4>
+                  <p className="mt-2 text-sm leading-6 text-white/45">Exploring new tools and improving with every build.</p>
+                </div>
+              </div>
+
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <StatCard number="08+" text="Technologies" />
+                <StatCard number="04" text="Projects" />
+                <StatCard number="∞" text="Ideas to explore" />
+                <StatCard number="24/7" text="Learning mindset" />
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ================= SERVICES ================= */}
