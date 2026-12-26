@@ -1044,3 +1044,19 @@ footer a:hover { color: var(--skdw-orange) !important; }
     box-shadow: inset 0 1px rgba(255,255,255,.05) !important;
   }
 }
+
+
+/* Hero composition: dedicated SKDW illustration replaces the old CSS mockup. */
+#home::before,
+#home::after { display: none !important; content: none !important; }
+#home > section { position: relative; z-index: 2; }
+#home > section > div { max-width: 700px !important; }
+#home > section h1 { max-width: 700px !important; }
+#home > img[src="/skdw-hero.svg"] {
+  z-index: 1 !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 24px 38px rgba(0,0,0,.35));
+}
+@media (max-width: 1023px) {
+  #home > img[src="/skdw-hero.svg"] { display: none !important; }
+}
