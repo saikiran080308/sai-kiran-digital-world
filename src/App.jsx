@@ -1063,49 +1063,63 @@ function App() {
 
       <section
         id="services"
-        className="relative border-t border-white/10"
+        className="skdw-services relative overflow-hidden border-t border-white/10"
       >
+        <div className="skdw-services-glow pointer-events-none absolute inset-0" />
 
-        <div className="mx-auto max-w-6xl px-6 py-32">
+        <div className="relative mx-auto max-w-7xl px-6 py-28 sm:py-32">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-orange-400">
+                Services / What I do
+              </p>
+              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+                Ideas into <span className="text-orange-400">digital reality.</span>
+              </h2>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
+                From the first sketch to the final line of code, I create useful,
+                polished digital experiences built around real needs.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="inline-flex w-fit items-center gap-3 rounded-full border border-orange-400/50 bg-orange-400 px-6 py-3.5 font-semibold text-black shadow-[0_10px_35px_rgba(255,138,36,0.18)] transition hover:-translate-y-1 hover:bg-orange-300"
+            >
+              Discuss a project <ArrowRight size={18} />
+            </a>
+          </div>
 
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-cyan-400">
-            Services
-          </p>
-
-          <h2 className="max-w-3xl text-4xl font-bold sm:text-5xl md:text-6xl">
-
-            What I can
-
-            <span className="text-gray-500">
-              {" "}build.
-            </span>
-
-          </h2>
-
-          <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
+          <div className="mt-16 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <ServiceCard
               icon={<Globe size={25} />}
               title="Web Development"
-              text="Modern responsive websites using HTML, CSS, JavaScript and React."
+              text="Responsive, fast and accessible websites built with modern frontend tools and React."
             />
-
             <ServiceCard
               icon={<Code2 size={25} />}
               title="Application Development"
-              text="Programming projects and applications using C, Python and Java."
+              text="Practical applications and programming projects using Python, Java and C."
             />
-
             <ServiceCard
               icon={<Palette size={25} />}
               title="UI / UX Design"
-              text="Clean, modern and interactive digital experiences with attention to detail."
+              text="Clean layouts, thoughtful interactions and visual systems that make products easy to use."
             />
-
+            <ServiceCard
+              icon={<Zap size={25} />}
+              title="Creative Solutions"
+              text="Turning ideas into clear digital concepts, useful features and well-crafted experiences."
+            />
           </div>
 
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-7 text-sm text-gray-500">
+            <span className="font-semibold uppercase tracking-[0.2em] text-gray-400">My approach</span>
+            <span>01 / Understand</span>
+            <span>02 / Design</span>
+            <span>03 / Build</span>
+            <span>04 / Refine</span>
+          </div>
         </div>
-
       </section>
 
       {/* ================= SKILLS ================= */}
