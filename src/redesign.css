@@ -1004,3 +1004,18 @@ footer a:hover { color: var(--skdw-orange) !important; }
   color: #ff8a24 !important;
   -webkit-text-fill-color: #ff8a24 !important;
 }
+
+
+/* Orange wordmark highlight: gradient on the letters only, never a block behind them. */
+#home h1 span:nth-of-type(2) {
+  display: inline-block !important;
+  color: #ff8a24 !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(100deg, #ff8a24 0%, #ff9d3f 55%, #ffc078 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
