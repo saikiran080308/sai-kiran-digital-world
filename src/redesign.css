@@ -1,0 +1,234 @@
+/* Premium visual refresh — Sai Kiran Digital World */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --site-bg: #080b12;
+  --site-panel: rgba(17, 24, 39, .72);
+  --site-line: rgba(148, 163, 184, .15);
+  --site-text: #f4f7fb;
+  --site-muted: #9aa8bc;
+  --site-accent: #66e3ff;
+  --site-violet: #9b8cff;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--site-bg);
+  scroll-padding-top: 88px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--site-text);
+  background:
+    radial-gradient(ellipse at 12% 4%, rgba(22, 111, 160, .17), transparent 34rem),
+    radial-gradient(ellipse at 92% 42%, rgba(104, 73, 184, .13), transparent 38rem),
+    var(--site-bg);
+  font-family: 'DM Sans', sans-serif;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .15;
+  background-image: radial-gradient(rgba(186, 211, 237, .42) .65px, transparent .65px);
+  background-size: 24px 24px;
+}
+h1, h2, h3, nav a { font-family: 'Space Grotesk', sans-serif; }
+::selection { color: #06111b; background: var(--site-accent); }
+a { text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* Navigation */
+body nav {
+  background: rgba(7, 11, 19, .78) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, .12) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .16);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+body nav > div:first-child {
+  max-width:  min(100% - 48px, 1280px) !important;
+  padding-top: 17px !important;
+  padding-bottom: 17px !important;
+}
+body nav a:first-child {
+  font-size: 16px !important;
+  letter-spacing: -.045em;
+}
+body nav a:first-child::before {
+  content: 'SK';
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+  border: 1px solid rgba(102, 227, 255, .35);
+  border-radius: 11px;
+  color: #07121b;
+  background: linear-gradient(135deg, #8bf0ff, #8e8aff);
+  font: 700 12px 'Space Grotesk', sans-serif;
+  vertical-align: middle;
+}
+body nav a:not(:first-child) { transition: color .2s ease; }
+body nav a:not(:first-child):hover { color: var(--site-accent) !important; }
+
+/* Hero */
+#home {
+  min-height: 760px !important;
+  min-height: min(900px, 100svh) !important;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(40, 133, 171, .15), transparent 28rem),
+    linear-gradient(180deg, rgba(255,255,255,.012), transparent 72%);
+}
+#home > section {
+  max-width: 1280px !important;
+  padding-top: 156px !important;
+  padding-bottom: 112px !important;
+}
+#home > section > div { max-width: 790px !important; }
+#home h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3.6rem, 8vw, 7.6rem) !important;
+  line-height: .96 !important;
+  letter-spacing: -.075em !important;
+  text-wrap: balance;
+}
+#home h1 span:last-child {
+  background-image: linear-gradient(100deg, #8ceeff 4%, #5dc9ff 48%, #a99aff 100%) !important;
+  filter: drop-shadow(0 12px 38px rgba(70, 180, 255, .14));
+}
+#home p { color: #aab7c9 !important; }
+#home section > div > div:first-child {
+  border-color: rgba(102, 227, 255, .22) !important;
+  background: rgba(102, 227, 255, .055) !important;
+}
+#home section > div > div:first-child span:last-child { background: #69e4ff !important; }
+#home a[href="#projects"] {
+  color: #06121a !important;
+  background: linear-gradient(110deg, #a0f2ff, #79cfff) !important;
+  box-shadow: 0 12px 34px rgba(75, 195, 239, .18);
+}
+#home a[href="#projects"]:hover { box-shadow: 0 16px 42px rgba(75, 195, 239, .28); }
+#home a[href="#contact"] {
+  border-color: rgba(148, 163, 184, .25) !important;
+  background: rgba(255,255,255,.045) !important;
+}
+#home a[href="#contact"]:hover { border-color: rgba(102,227,255,.55) !important; }
+#home .pointer-events-none.absolute.inset-0.opacity-\[0\.08\] { opacity: .035 !important; }
+
+/* Add a designed product-preview visual without changing app functionality */
+@media (min-width: 1100px) {
+  #home::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: max(4vw, calc((100vw - 1280px) / 2));
+    width: min(34vw, 440px);
+    height: 390px;
+    transform: translateY(-42%) rotate(3deg);
+    border: 1px solid rgba(148, 190, 220, .22);
+    border-radius: 28px;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.08), transparent 38%),
+      radial-gradient(circle at 82% 20%, rgba(143, 129, 255, .24), transparent 34%),
+      linear-gradient(155deg, rgba(13, 28, 43, .96), rgba(10, 15, 27, .94));
+    box-shadow: 0 35px 100px rgba(0,0,0,.48), 0 0 80px rgba(57, 180, 222, .1), inset 0 1px rgba(255,255,255,.1);
+    pointer-events: none;
+  }
+  #home::before {
+    content: 'DIGITAL EXPERIENCE  /  001';
+    position: absolute;
+    z-index: 2;
+    top: calc(50% - 164px);
+    right: max(7vw, calc((100vw - 1190px) / 2));
+    width: min(27vw, 330px);
+    height: 300px;
+    padding: 24px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    color: rgba(207, 229, 244, .62);
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px) 0 0 / 36px 36px,
+      linear-gradient(145deg, rgba(18, 37, 56, .92), rgba(12, 19, 34, .96));
+    border: 1px solid rgba(148, 190, 220, .14);
+    box-shadow: inset 0 1px rgba(255,255,255,.06);
+    font: 600 10px 'Space Grotesk', sans-serif;
+    letter-spacing: .18em;
+    pointer-events: none;
+  }
+}
+
+/* Consistent section rhythm and headings */
+body main ~ section {
+  border-color: rgba(148, 163, 184, .11) !important;
+  scroll-margin-top: 80px;
+}
+body main ~ section > div {
+  max-width: 1280px !important;
+  padding-top: clamp(84px, 9vw, 132px) !important;
+  padding-bottom: clamp(84px, 9vw, 132px) !important;
+}
+body main ~ section p[class*="uppercase"] {
+  color: #75ddf6 !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: .28em !important;
+}
+body main ~ section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+}
+body main ~ section p { line-height: 1.85; }
+
+/* Cards */
+body main ~ section .rounded-3xl,
+body main ~ section .rounded-2xl {
+  border-color: rgba(148, 163, 184, .15) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)) !important;
+  box-shadow: 0 14px 40px rgba(0,0,0,.12);
+  transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+body main ~ section .rounded-3xl:hover,
+body main ~ section .rounded-2xl:hover {
+  border-color: rgba(102, 227, 255, .34) !important;
+  box-shadow: 0 22px 55px rgba(0,0,0,.2), 0 0 30px rgba(65, 177, 218, .055);
+}
+body main ~ section [class*="text-cyan-400"] { color: #78e5ff !important; }
+body main ~ section [class*="bg-cyan-400/10"] { background: rgba(102, 227, 255, .1) !important; }
+
+/* About portrait */
+#about img {
+  border: 1px solid rgba(120, 225, 255, .55) !important;
+  box-shadow: 0 0 0 10px rgba(102, 227, 255, .035), 0 24px 80px rgba(0,0,0,.42) !important;
+}
+
+/* Project previews */
+#projects .h-48 {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(124, 115, 255, .18), transparent 35%),
+    linear-gradient(135deg, #111e2d, #0b101b) !important;
+}
+#projects .h-48 .text-cyan-400 { color: #8ceeff !important; }
+
+/* Contact links and footer */
+#contact a, footer a { transition: color .2s ease, border-color .2s ease, transform .2s ease; }
+#contact a:hover, footer a:hover { color: #8ceeff !important; }
+footer { border-color: rgba(148,163,184,.12) !important; color: #8e9bad; }
+
+/* Motion/accessibility and responsive refinements */
+@media (max-width: 767px) {
+  #home { min-height: 720px !important; min-height: 92svh !important; }
+  #home > section { padding-top: 132px !important; padding-bottom: 80px !important; }
+  #home h1 { font-size: clamp(3.35rem, 15vw, 5.5rem) !important; }
+  body main ~ section > div { padding-top: 76px !important; padding-bottom: 76px !important; }
+  body nav > div:first-child { max-width: calc(100% - 28px) !important; }
+  body nav a:first-child { font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
