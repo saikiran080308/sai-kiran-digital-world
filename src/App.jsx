@@ -1249,120 +1249,65 @@ function App() {
 
       {/* ================= CONTACT ================= */}
 
-      <section
-        id="contact"
-        className="relative border-t border-white/10"
-      >
-
-        <div className="mx-auto max-w-6xl px-6 py-32">
-
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 sm:p-12 lg:p-16">
-
-            <div className="grid gap-14 lg:grid-cols-[1fr_auto] lg:items-end">
-
-              <div>
-
-                <p className="mb-4 text-sm uppercase tracking-[0.3em] text-cyan-400">
-                  Contact
-                </p>
-
-                <h2 className="max-w-3xl text-4xl font-bold sm:text-5xl md:text-6xl">
-
-                  Let's build something
-
-                  <span className="text-gray-500">
-                    {" "}great together.
-                  </span>
-
-                </h2>
-
-                <p className="mt-6 max-w-xl text-lg leading-8 text-gray-400">
-                  Have an idea, project or website in mind?
-                  Let's turn it into a modern digital experience.
-                </p>
-
-                <div className="mt-10 flex flex-col gap-4">
-
-                  <a
-                    href="mailto:nnsaikiran08@gmail.com"
-                    className="flex w-fit items-center gap-4 text-gray-300 hover:text-white"
-                  >
-
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
-
-                      <Mail
-                        size={19}
-                        className="text-cyan-400"
-                      />
-
-                    </span>
-
-                    <span>
-
-                      <span className="block text-xs text-gray-600">
-                        Email
-                      </span>
-
-                      <span className="text-sm sm:text-base">
-                        nnsaikiran08@gmail.com
-                      </span>
-
-                    </span>
-
-                  </a>
-
-                  <a
-                    href="tel:9059457459"
-                    className="flex w-fit items-center gap-4 text-gray-300 hover:text-white"
-                  >
-
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
-
-                      <Phone
-                        size={19}
-                        className="text-cyan-400"
-                      />
-
-                    </span>
-
-                    <span>
-
-                      <span className="block text-xs text-gray-600">
-                        Phone
-                      </span>
-
-                      <span className="text-sm sm:text-base">
-                        9059457459
-                      </span>
-
-                    </span>
-
-                  </a>
-
-                </div>
-
-              </div>
-
-              <a
-                href="mailto:nnsaikiran08@gmail.com"
-                className="group flex w-fit items-center gap-3 rounded-full bg-white px-7 py-4 font-semibold text-black transition hover:scale-105"
-              >
-
-                Start a project
-
-                <ArrowRight
-                  size={18}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-
-              </a>
-
+      <section id="contact" className="skdw-contact-section relative overflow-hidden border-t border-white/10">
+        <div className="skdw-contact-glow skdw-contact-glow-one" />
+        <div className="skdw-contact-glow skdw-contact-glow-two" />
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:py-32">
+          <div className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.32em] text-orange-400">Have a project in mind?</p>
+              <h2 className="max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
+                Let's make something
+                <span className="block text-orange-400">worth remembering.</span>
+              </h2>
             </div>
-
+            <p className="max-w-sm text-base leading-7 text-gray-400">
+              Have an idea, a challenge, or just want to say hello? I'd love to hear what you're working on.
+            </p>
           </div>
 
-        </div>
+          <div className="grid gap-5 lg:grid-cols-[1.15fr_.85fr]">
+            <div className="skdw-contact-panel rounded-[2rem] p-7 sm:p-10">
+              <div className="mb-8 flex items-center gap-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-orange-400 shadow-[0_0_18px_rgba(255,138,36,.8)]" />
+                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gray-400">Get in touch</span>
+              </div>
+              <a href="mailto:nnsaikiran08@gmail.com" className="skdw-contact-link group flex items-center justify-between gap-4 border-b border-white/10 py-6">
+                <span className="flex min-w-0 items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-400/20 bg-orange-400/10 text-orange-400"><Mail size={21} /></span>
+                  <span className="min-w-0">
+                    <span className="mb-1 block text-xs text-gray-500">EMAIL ME</span>
+                    <span className="block break-all text-base font-semibold text-white sm:text-lg">nnsaikiran08@gmail.com</span>
+                  </span>
+                </span>
+                <ArrowRight size={19} className="shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-orange-400" />
+              </a>
+              <a href="tel:9059457459" className="skdw-contact-link group flex items-center justify-between gap-4 py-6">
+                <span className="flex min-w-0 items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-400/20 bg-orange-400/10 text-orange-400"><Phone size={21} /></span>
+                  <span>
+                    <span className="mb-1 block text-xs text-gray-500">CALL ME</span>
+                    <span className="block text-base font-semibold text-white sm:text-lg">9059457459</span>
+                  </span>
+                </span>
+                <ArrowRight size={19} className="shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-orange-400" />
+              </a>
+            </div>
 
+            <div className="skdw-contact-cta relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-7 sm:p-10">
+              <div className="relative z-10">
+                <span className="inline-flex rounded-full border border-orange-300/25 bg-orange-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-orange-300">Let's collaborate</span>
+                <h3 className="mt-8 max-w-sm text-3xl font-bold leading-tight text-white sm:text-4xl">Your next big idea starts with a conversation.</h3>
+                <p className="mt-5 max-w-sm text-sm leading-7 text-gray-400">Tell me a little about what you want to build. Let's turn the idea into a clear next step.</p>
+              </div>
+              <a href="mailto:nnsaikiran08@gmail.com?subject=Let's%20work%20together" className="skdw-contact-button group relative z-10 mt-12 inline-flex w-fit items-center gap-3 rounded-full px-6 py-4 text-sm font-bold text-black transition hover:-translate-y-1">
+                Start a conversation
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              </a>
+              <div className="skdw-contact-orbit" aria-hidden="true"><span /><span /><span /></div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ================= FOOTER ================= */}
