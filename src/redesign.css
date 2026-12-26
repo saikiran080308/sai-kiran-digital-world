@@ -1509,3 +1509,43 @@ footer {
   border-color: rgba(255,138,36,.55) !important;
   box-shadow: 0 24px 54px rgba(0,0,0,.4), 0 0 30px rgba(255,138,36,.08) !important;
 }
+
+
+/* PROJECT CARD HOVER READABILITY FIX
+   Keep every project card dark and its content fully legible on hover. */
+#projects .skdw-project-card,
+#projects .skdw-project-card:hover {
+  color: #f4f4f4 !important;
+  background: linear-gradient(145deg, #202020, #141414) !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-text-fill-color: initial;
+}
+#projects .skdw-project-card *,
+#projects .skdw-project-card:hover * {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none;
+}
+#projects .skdw-project-card h3,
+#projects .skdw-project-card:hover h3,
+#projects .skdw-project-card .text-white,
+#projects .skdw-project-card:hover .text-white {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#projects .skdw-project-card p:not([class*="uppercase"]),
+#projects .skdw-project-card:hover p:not([class*="uppercase"]),
+#projects .skdw-project-card span:not([class*="text-orange"]),
+#projects .skdw-project-card:hover span:not([class*="text-orange"]) {
+  color: #c2c2c2 !important;
+  -webkit-text-fill-color: #c2c2c2 !important;
+}
+#projects .skdw-project-card p[class*="uppercase"],
+#projects .skdw-project-card:hover p[class*="uppercase"] {
+  color: #ff9a36 !important;
+  -webkit-text-fill-color: #ff9a36 !important;
+}
+#projects .skdw-project-card > div.relative {
+  background: linear-gradient(145deg, #111111, #0b0b0b) !important;
+}
