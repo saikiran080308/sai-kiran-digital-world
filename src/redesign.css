@@ -441,9 +441,9 @@ footer {
 }
 
 /* Source-code dialog stays aligned with the site palette */
-.fixed.inset-0.z-\\[100\\] > div {
-  border-color: rgba(119,214,208,.2) !important;
-  background-color: #0a1118 !important;
+.fixed.inset-0 > div {
+  border-color: rgba(36,107,80,.28) !important;
+  background-color: #18231e !important;
 }
 @media (max-width: 767px) {
   body::before { background-size: 40px 40px; opacity: .08; }
