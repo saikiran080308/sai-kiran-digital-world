@@ -1577,3 +1577,49 @@ footer {
   #why-me .skdw-why-card { transition: none; }
   #why-me .skdw-why-card:hover { transform: none; }
 }
+
+
+/* Premium custom cursor — desktop fine pointers only */
+@media (hover: hover) and (pointer: fine) {
+  html, body, #root, #root * { cursor: none !important; }
+  .skdw-cursor-ring,
+  .skdw-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: 9999px;
+    will-change: transform, opacity;
+  }
+  .skdw-cursor-ring {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 1px solid rgba(255, 138, 36, .72);
+    background: rgba(255, 138, 36, .035);
+    transition: width .2s ease, height .2s ease, margin .2s ease, border-color .2s ease, background .2s ease, opacity .18s ease;
+  }
+  .skdw-cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: #ff8a24;
+    box-shadow: 0 0 12px rgba(255, 138, 36, .8), 0 0 24px rgba(255, 138, 36, .35);
+    transition: opacity .18s ease, scale .2s ease;
+  }
+  .skdw-cursor-ring.is-visible,
+  .skdw-cursor-dot.is-visible { opacity: 1; }
+  .skdw-cursor-ring.is-hovering {
+    width: 50px;
+    height: 50px;
+    margin: -25px 0 0 -25px;
+    border-color: rgba(255, 138, 36, .98);
+    background: rgba(255, 138, 36, .12);
+  }
+  .skdw-cursor-dot.is-hovering { scale: .65; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skdw-cursor-ring, .skdw-cursor-dot { transition: none !important; }
+}
