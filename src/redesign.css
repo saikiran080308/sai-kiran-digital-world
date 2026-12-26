@@ -1493,3 +1493,87 @@ footer {
   margin-bottom: .8rem; color: #fff; font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em;
 }
 #process .skdw-process-card p { color: #aaa; font-size: .9rem; line-height: 1.8; }
+
+
+/* WHY CHOOSE ME — confident, editorial feature cards. */
+#why-me.skdw-why-section {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 20%, rgba(255,138,36,.075), transparent 28rem),
+    linear-gradient(180deg, #101010 0%, #090909 100%) !important;
+}
+#why-me .skdw-why-glow {
+  position: absolute;
+  z-index: 0;
+  width: 25rem;
+  height: 25rem;
+  border-radius: 9999px;
+  filter: blur(95px);
+  pointer-events: none;
+}
+#why-me .skdw-why-glow-one { top: -13rem; right: -8rem; background: rgba(255,138,36,.10); }
+#why-me .skdw-why-glow-two { bottom: -16rem; left: -9rem; background: rgba(255,255,255,.035); }
+#why-me .skdw-why-card {
+  position: relative;
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 1.5rem;
+  padding: 1.65rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.015)), #151515;
+  box-shadow: 0 18px 48px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.045);
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+#why-me .skdw-why-card::after {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  top: -3rem;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  background: rgba(255,138,36,.08);
+  filter: blur(35px);
+  pointer-events: none;
+}
+#why-me .skdw-why-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(255,138,36,.48);
+  box-shadow: 0 24px 56px rgba(0,0,0,.38), 0 0 28px rgba(255,138,36,.06);
+}
+#why-me .skdw-why-icon {
+  display: inline-flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,138,36,.26);
+  border-radius: 1.1rem;
+  color: #ff9a35;
+  background: rgba(255,138,36,.10);
+}
+#why-me .skdw-why-number {
+  margin-top: 2rem;
+  color: #ff9a35;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+#why-me .skdw-why-card h3 {
+  margin-top: .7rem;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+#why-me .skdw-why-card p {
+  margin-top: .65rem;
+  color: #aaa;
+  font-size: .875rem;
+  line-height: 1.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  #why-me .skdw-why-card { transition: none; }
+  #why-me .skdw-why-card:hover { transform: none; }
+}
