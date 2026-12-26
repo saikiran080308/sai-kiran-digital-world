@@ -1478,21 +1478,20 @@ function ServiceCard({
   return (
     <motion.div
       whileHover={{ y: -8 }}
-      className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition hover:border-cyan-400/30"
+      className="skdw-service-card group relative flex min-h-[285px] flex-col rounded-3xl border border-white/10 p-8 transition duration-300 hover:-translate-y-2"
     >
-
-      <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-400">
+      <div className="mb-7 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-orange-400/25 bg-orange-400/10 text-orange-400 shadow-[0_8px_24px_rgba(255,138,36,0.08)]">
         {icon}
       </div>
-
-      <h3 className="text-xl font-semibold">
+      <h3 className="mb-3 block text-xl font-bold leading-snug text-white">
         {title}
       </h3>
-
-      <p className="mt-4 leading-7 text-gray-400">
+      <p className="mt-0 block text-sm leading-7 text-gray-300">
         {text}
       </p>
-
+      <div className="mt-auto pt-7 text-xs font-semibold uppercase tracking-[0.2em] text-orange-400/80">
+        Explore capability <ArrowRight size={14} className="ml-2 inline" />
+      </div>
     </motion.div>
   );
 }
