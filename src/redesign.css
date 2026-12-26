@@ -621,14 +621,14 @@ footer {
   color: #7b877d !important;
 }
 /* Keep the code viewer intentionally dark for readable syntax highlighting. */
-.fixed.inset-0.z-\\[100\\] > div {
+.fixed.inset-0 > div {
   color: #e7ece8 !important;
   background-color: #0d1512 !important;
   border-color: rgba(36,107,80,.35) !important;
 }
-.fixed.inset-0.z-\\[100\\] h3,
-.fixed.inset-0.z-\\[100\\] span,
-.fixed.inset-0.z-\\[100\\] p { color: inherit; }
+.fixed.inset-0 h3,
+.fixed.inset-0 span,
+.fixed.inset-0 p { color: inherit; }
 @media (max-width: 767px) {
   body::before { background-size: 44px 44px !important; }
 }
