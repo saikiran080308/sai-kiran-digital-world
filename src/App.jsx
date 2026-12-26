@@ -1126,73 +1126,85 @@ function App() {
 
       <section
         id="skills"
-        className="relative border-t border-white/10"
+        className="skdw-skills relative overflow-hidden border-t border-white/10"
       >
+        <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-orange-500/[0.07] blur-[110px]" />
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-orange-500/[0.04] blur-[100px]" />
 
-        <div className="mx-auto max-w-6xl px-6 py-32">
+        <div className="relative mx-auto max-w-6xl px-6 py-28 sm:py-32">
+          <div className="flex flex-col gap-8 border-b border-white/10 pb-12 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-3xl">
+              <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-orange-400">
+                Skills / Technologies
+              </p>
+              <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+                The tools behind{" "}
+                <span className="text-orange-400">the work.</span>
+              </h2>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
+                A growing toolkit for building responsive interfaces, writing
+                software and working with data. These are the technologies I
+                use while learning, experimenting and creating projects.
+              </p>
+            </div>
 
-          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-cyan-400">
-            Skills & Technologies
-          </p>
-
-          <h2 className="max-w-3xl text-4xl font-bold sm:text-5xl md:text-6xl">
-
-            Tools I use to
-
-            <span className="text-gray-500">
-              {" "}build ideas.
-            </span>
-
-          </h2>
-
-          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
-            {skills.map((skill, index) => (
-
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ y: -8 }}
-                className="group rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-cyan-400/30"
-              >
-
-                <div className="flex items-start justify-between">
-
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-black/30 font-bold text-cyan-400">
-                    {skill.symbol}
-                  </div>
-
-                  <span className="text-xs text-gray-600">
-                    0{index + 1}
-                  </span>
-
-                </div>
-
-                <h3 className="mt-7 text-lg font-semibold">
-                  {skill.name}
-                </h3>
-
-                <p className="mt-2 text-sm text-gray-500">
-                  {skill.type}
-                </p>
-
-                <div className="mt-6 h-px w-full bg-white/10">
-
-                  <div className="h-px w-[70%] bg-cyan-400" />
-
-                </div>
-
-              </motion.div>
-
-            ))}
-
+            <div className="flex shrink-0 items-center gap-4 rounded-2xl border border-orange-400/20 bg-orange-400/[0.06] px-5 py-4">
+              <span className="text-4xl font-black tracking-tight text-orange-400">08</span>
+              <span className="text-xs font-semibold uppercase leading-5 tracking-[0.18em] text-gray-300">
+                Technologies<br />in my toolkit
+              </span>
+            </div>
           </div>
 
-        </div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {skills.map((skill, index) => (
+              <motion.div
+                key={skill.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: index * 0.045, duration: 0.45 }}
+                whileHover={{ y: -7 }}
+                className="skdw-skill-card group relative overflow-hidden rounded-2xl border border-white/10 bg-[#171717] p-6 transition duration-300"
+              >
+                <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-orange-400/[0.07] blur-2xl transition group-hover:bg-orange-400/[0.16]" />
 
+                <div className="relative flex items-start justify-between">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-orange-400/25 bg-orange-400/10 text-xl font-black text-orange-400 shadow-[0_8px_24px_rgba(255,138,36,0.08)]">
+                    {skill.symbol}
+                  </div>
+                  <span className="font-mono text-xs tracking-widest text-white/30">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <div className="relative mt-8">
+                  <h3 className="text-xl font-bold text-white">{skill.name}</h3>
+                  <p className="mt-2 text-sm font-medium text-gray-400">{skill.type}</p>
+                </div>
+
+                <div className="relative mt-7 flex items-center gap-2 border-t border-white/10 pt-4">
+                  <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500">
+                    Part of my toolkit
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.025] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm leading-6 text-gray-400">
+              Always exploring, practising and adding new skills through hands-on projects.
+            </p>
+            <a
+              href="#projects"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-orange-400 transition hover:gap-3 hover:text-orange-300"
+            >
+              See these skills in action <ArrowRight size={16} />
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* ================= PROJECTS ================= */}
