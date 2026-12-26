@@ -1377,3 +1377,32 @@ footer {
   background: #171717 !important;
   border: 1px solid rgba(255,138,36,.28) !important;
 }
+
+
+/* ABOUT section contrast fix: keep all feature/stat cards dark and readable. */
+#about .rounded-2xl,
+#about .rounded-3xl {
+  color: #f5f5f5 !important;
+  background: linear-gradient(145deg, #202020 0%, #141414 100%) !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  box-shadow: 0 16px 38px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.045) !important;
+}
+#about .rounded-2xl h4,
+#about .rounded-2xl h3,
+#about .rounded-2xl .text-3xl {
+  color: #fff !important;
+}
+#about .rounded-2xl p {
+  color: #b7b7b7 !important;
+}
+#about .rounded-2xl span {
+  color: #ff9a35 !important;
+}
+#about .rounded-2xl [class*="bg-\\[#ff8a24\\]"] {
+  background: rgba(255,138,36,.12) !important;
+}
+#about .rounded-2xl:hover,
+#about .rounded-3xl:hover {
+  border-color: rgba(255,138,36,.48) !important;
+  box-shadow: 0 20px 48px rgba(0,0,0,.4), 0 0 24px rgba(255,138,36,.07) !important;
+}
