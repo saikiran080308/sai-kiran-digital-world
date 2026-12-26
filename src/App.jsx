@@ -741,6 +741,7 @@ function App() {
     "Services",
     "Skills",
     "Projects",
+    "Process",
     "Contact",
   ];
 
@@ -1234,6 +1235,51 @@ function App() {
           <p className="mt-8 text-xs leading-6 text-gray-500">
             These are portfolio concept directions, not claims of completed client work or live products.
           </p>
+        </div>
+      </section>
+
+      {/* ================= PROCESS ================= */}
+
+      <section id="process" className="skdw-process-section relative overflow-hidden border-t border-white/10">
+        <div className="skdw-process-glow" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:py-32">
+          <div className="mb-14 max-w-3xl">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.32em] text-orange-400">A clear path from idea to launch</p>
+            <h2 className="text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl">
+              A thoughtful process.
+              <span className="block text-orange-400">A better end result.</span>
+            </h2>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-gray-400">
+              Great digital work comes from clear communication, careful decisions and steady collaboration at every stage.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="skdw-process-card">
+              <span className="skdw-process-number">01</span>
+              <span className="skdw-process-mark">01 / DISCOVER</span>
+              <h3>Understand the idea</h3>
+              <p>We start with your goals, audience and the problem the product needs to solve.</p>
+            </div>
+            <div className="skdw-process-card">
+              <span className="skdw-process-number">02</span>
+              <span className="skdw-process-mark">02 / PLAN</span>
+              <h3>Shape the direction</h3>
+              <p>We map the structure, key features and visual direction before development begins.</p>
+            </div>
+            <div className="skdw-process-card">
+              <span className="skdw-process-number">03</span>
+              <span className="skdw-process-mark">03 / BUILD</span>
+              <h3>Bring it to life</h3>
+              <p>We turn the plan into a responsive, polished experience with purposeful interactions.</p>
+            </div>
+            <div className="skdw-process-card">
+              <span className="skdw-process-number">04</span>
+              <span className="skdw-process-mark">04 / REFINE</span>
+              <h3>Polish and deliver</h3>
+              <p>We review the details, improve the experience and prepare the work for launch.</p>
+            </div>
+          </div>
         </div>
       </section>
 
