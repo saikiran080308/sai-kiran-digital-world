@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -792,7 +793,7 @@ function CustomCursor() {
     };
   }, []);
 
-  return (
+  return createPortal(
     <>
       {Array.from({ length: 10 }, (_, index) => (
         <span
@@ -802,7 +803,8 @@ function CustomCursor() {
           aria-hidden="true"
         />
       ))}
-    </>
+    </>,
+    document.body
   );
 }
 
