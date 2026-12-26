@@ -12,6 +12,10 @@ import {
   Palette,
   Copy,
   Check,
+  Zap,
+  Gem,
+  ShieldCheck,
+  Headset,
 } from "lucide-react";
 
 /* =========================================================
@@ -954,6 +958,13 @@ function App() {
           </div>
 
         </section>
+
+        <div className="skdw-feature-strip relative z-10 mx-auto grid w-full max-w-6xl grid-cols-2 gap-5 border-t border-white/10 px-6 py-7 sm:grid-cols-4 lg:absolute lg:bottom-0 lg:left-1/2 lg:-translate-x-1/2">
+          <div className="skdw-feature-item flex items-center gap-3"><Zap size={25} /><span>Fast Performance</span></div>
+          <div className="skdw-feature-item flex items-center gap-3"><Gem size={25} /><span>Modern Design</span></div>
+          <div className="skdw-feature-item flex items-center gap-3"><ShieldCheck size={25} /><span>Trusted &amp; Secure</span></div>
+          <div className="skdw-feature-item flex items-center gap-3"><Headset size={25} /><span>24/7 Support</span></div>
+        </div>
 
       </main>
 
