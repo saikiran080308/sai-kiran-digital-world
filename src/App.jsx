@@ -737,26 +737,48 @@ function CustomCursor() {
     if (!finePointer.matches) return;
 
     const particles = particleRefs.current;
+    const target = { x: -100, y: -100 };
     const positions = Array.from({ length: particles.length }, () => ({ x: -100, y: -100 }));
-    const move = (event) => {
-      positions.unshift({ x: event.clientX, y: event.clientY });
-      positions.length = particles.length;
-      particles.forEach((particle, index) => {
+    let frameId;
+    let active = false;
+
+    const animate = () => {
+      positions.forEach((position, index) => {
+        const particle = particles[index];
         if (!particle) return;
-        const point = positions[index];
-        particle.style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
-        particle.classList.add("is-visible");
-        const interactive = event.target.closest("a, button, input, textarea, select, [role='button'], label");
-        particle.classList.toggle("is-hovering", Boolean(interactive));
+        const ease = Math.max(0.16, 0.38 - index * 0.022);
+        position.x += (target.x - position.x) * ease;
+        position.y += (target.y - position.y) * ease;
+        particle.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
       });
+      frameId = window.requestAnimationFrame(animate);
     };
 
-    const hide = () => particles.forEach((particle) => particle?.classList.remove("is-visible"));
+    const move = (event) => {
+      target.x = event.clientX;
+      target.y = event.clientY;
+      if (!active) {
+        active = true;
+        positions.forEach((position) => { position.x = target.x; position.y = target.y; });
+        particles.forEach((particle) => particle?.classList.add("is-visible"));
+        frameId = window.requestAnimationFrame(animate);
+      }
+      const interactive = event.target.closest("a, button, input, textarea, select, [role='button'], label");
+      particles.forEach((particle) => particle?.classList.toggle("is-hovering", Boolean(interactive)));
+    };
+
+    const hide = () => {
+      particles.forEach((particle) => particle?.classList.remove("is-visible"));
+      active = false;
+      window.cancelAnimationFrame(frameId);
+    };
+
     window.addEventListener("pointermove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", hide);
     return () => {
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", hide);
+      window.cancelAnimationFrame(frameId);
     };
   }, []);
 
