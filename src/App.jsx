@@ -736,29 +736,31 @@ function App() {
   const [showExpenseCode, setShowExpenseCode] = useState(false);
   const cameraVideoRef = useRef(null);
   const [cameraStream, setCameraStream] = useState(null);
-  const [cameraStatus, setCameraStatus] = useState("requesting");
+  const [cameraStatus, setCameraStatus] = useState("idle");
 
-  useEffect(() => {
-    let cancelled = false;
+  const startCameraPreview = async () => {
     if (!navigator.mediaDevices?.getUserMedia) {
       setCameraStatus("unavailable");
-      return undefined;
+      return;
     }
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
-      .then((stream) => {
-        if (cancelled) {
-          stream.getTracks().forEach((track) => track.stop());
-          return;
-        }
-        setCameraStream(stream);
-        setCameraStatus("active");
-      })
-      .catch((error) => {
-        console.info("Camera permission was not granted:", error);
-        if (!cancelled) setCameraStatus("denied");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user" },
+        audio: false,
       });
-    return () => { cancelled = true; };
-  }, []);
+      setCameraStream(stream);
+      setCameraStatus("active");
+    } catch (error) {
+      console.info("Camera permission was not granted:", error);
+      setCameraStatus("denied");
+    }
+  };
+
+  const stopCameraPreview = () => {
+    cameraStream?.getTracks().forEach((track) => track.stop());
+    setCameraStream(null);
+    setCameraStatus("closed");
+  };
 
   useEffect(() => {
     if (cameraVideoRef.current && cameraStream) {
@@ -792,17 +794,28 @@ function App() {
   return (
     <div className="min-h-screen bg-[#080808] text-white">
 
-      {cameraStatus === "active" && cameraStream && (
-        <aside className="fixed bottom-4 right-4 z-[80] w-44 overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#090d12]/95 p-2 shadow-2xl sm:bottom-6 sm:right-6 sm:w-56" aria-label="Live camera preview">
-          <div className="mb-2 flex items-center justify-between gap-2 px-1">
-            <span className="flex items-center gap-2 text-xs font-medium text-cyan-200"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Camera active</span>
-            <button type="button" onClick={() => { cameraStream.getTracks().forEach((track) => track.stop()); setCameraStream(null); setCameraStatus("closed"); }} className="rounded-md px-2 py-1 text-xs text-white/70 hover:bg-white/10 hover:text-white" aria-label="Turn camera off">Turn off</button>
-          </div>
-          <video ref={cameraVideoRef} autoPlay muted playsInline className="aspect-video w-full rounded-xl bg-black object-cover" />
+      {cameraStatus !== "closed" && (
+        <aside className="fixed bottom-4 right-4 z-[80] w-64 overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#090d12]/95 p-3 shadow-2xl sm:bottom-6 sm:right-6 sm:w-72" aria-label="Camera sharing controls">
+          {cameraStatus === "active" && cameraStream ? (
+            <>
+              <div className="mb-2 flex items-center justify-between gap-2 px-1">
+                <span className="flex items-center gap-2 text-xs font-medium text-cyan-200"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Camera preview active</span>
+                <button type="button" onClick={stopCameraPreview} className="rounded-md px-2 py-1 text-xs text-white/80 hover:bg-white/10 hover:text-white" aria-label="Stop camera">Stop</button>
+              </div>
+              <video ref={cameraVideoRef} autoPlay muted playsInline className="aspect-video w-full rounded-xl bg-black object-cover" />
+              <p className="mt-2 text-[11px] text-white/60">This is a local preview only. Remote sharing is not enabled yet.</p>
+            </>
+          ) : (
+            <>
+              <p className="text-sm font-semibold text-white">Camera access</p>
+              <p className="mt-1 text-xs leading-relaxed text-white/70">Your camera will stay off unless you choose to start it. This preview is not sent to the website owner.</p>
+              {cameraStatus === "denied" && <p className="mt-2 text-xs text-amber-200" role="status">Camera permission was not granted. Check your browser’s site settings.</p>}
+              {cameraStatus === "unavailable" && <p className="mt-2 text-xs text-amber-200" role="status">Camera access is not available in this browser.</p>}
+              <button type="button" onClick={startCameraPreview} className="mt-3 w-full rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-black transition hover:bg-cyan-300">Start camera preview</button>
+              <button type="button" onClick={() => setCameraStatus("closed")} className="mt-2 w-full rounded-xl border border-white/15 px-4 py-2 text-xs text-white/70 hover:bg-white/5">Not now</button>
+            </>
+          )}
         </aside>
-      )}
-      {cameraStatus === "denied" && (
-        <div className="fixed bottom-4 right-4 z-[80] max-w-[250px] rounded-xl border border-white/15 bg-[#090d12]/95 p-3 text-xs text-white/75 shadow-xl" role="status">Camera access wasn’t granted. You can enable it in your browser’s site settings.</div>
       )}
 
       {/* ================= NAVBAR ================= */}
